@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studentcrud-deployment
+  namespace: ba-cirt-infra
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: studentcrud
+  template:
+    metadata:
+      labels:
+        app: studentcrud
+    spec:
+      containers:
+        - name: studentcrud
+          image: mdrashaduzzaman/studentcrud:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+
